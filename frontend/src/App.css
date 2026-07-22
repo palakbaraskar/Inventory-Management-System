@@ -1,0 +1,147 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.container {
+  width: 92%;
+  max-width: 1300px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+h1 {
+  text-align: center;
+  color: #4f46e5;
+  margin-bottom: 30px;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.form input {
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+  transition: .3s;
+}
+
+.form input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 8px rgba(79,70,229,.25);
+}
+
+.form button {
+  background: linear-gradient(135deg,#4f46e5,#7c3aed);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(79,70,229,.3);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+thead {
+  background: linear-gradient(135deg,#4f46e5,#7c3aed);
+  color: white;
+}
+
+th {
+  padding: 16px;
+  font-size: 16px;
+}
+
+td {
+  padding: 16px;
+  text-align: center;
+}
+
+tbody tr {
+  transition: .3s;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:nth-child(even) {
+  background: #f8f9ff;
+}
+
+tbody tr:hover {
+  background: #eef2ff;
+}
+
+.edit {
+  background: #0ea5e9;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: .3s;
+}
+
+.edit:hover {
+  background: #0284c7;
+}
+
+.delete {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.delete:hover {
+  background: #dc2626;
+}
+
+@media(max-width:900px){
+
+.container{
+padding:20px;
+}
+
+h1{
+font-size:28px;
+}
+
+.form{
+grid-template-columns:1fr;
+}
+
+table{
+display:block;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+}
