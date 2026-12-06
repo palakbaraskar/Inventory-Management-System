@@ -1,4 +1,4 @@
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from models import Product
 from session import SessionLocal, engine
 import database_model
@@ -64,7 +64,7 @@ def get_product_by_id(id: int, db: Session = Depends(get_db)):
     ).first()
 
     if not db_product:
-        return {"error": "Product not found"}
+        raise HTTPException(status_code=404, detail="Product not found")
 
     return db_product
 
@@ -86,18 +86,18 @@ def update_product(id: int, product: Product, db: Session = Depends(get_db)):
         database_model.Product.id == id
     ).first()
 
-    if db_product:
-        db_product.name = product.name
-        db_product.description = product.description
-        db_product.price = product.price
-        db_product.quantity = product.quantity
+    if not db_product:
+        raise HTTPException(status_code=404, detail="Product not found")
 
-        db.commit()
-        db.refresh(db_product)
+    db_product.name = product.name
+    db_product.description = product.description
+    db_product.price = product.price
+    db_product.quantity = product.quantity
 
-        return db_product
+    db.commit()
+    db.refresh(db_product)
 
-    return {"error": "Product not found"}
+    return db_product
 
 
 @app.delete("/products/{id}")
@@ -106,9 +106,9 @@ def delete_product(id: int, db: Session = Depends(get_db)):
         database_model.Product.id == id
     ).first()
 
-    if db_product:
-        db.delete(db_product)
-        db.commit()
-        return {"message": "Product deleted successfully"}
+    if not db_product:
+        raise HTTPException(status_code=404, detail="Product not found")
 
-    return {"error": "Product not found"}
+    db.delete(db_product)
+    db.commit()
+    return {"message": "Product deleted successfully"}
